@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Relay</title>
+  <link rel="stylesheet" href="base.css">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body style="--accent:#126857;--tint:#d9f5e8">
+<header><b><span class="logo">02</span>Relay</b><small>DISTRIBUTED SYSTEMS</small></header>
+<h1>When copies disagree</h1>
+<p>Write to isolated replicas, reconnect them and resolve concurrent changes with vector clocks.</p>
+<main>
+  <section class="panel"><h2>Write a version</h2>
+<label>Replica<select id="node"><option>A</option><option>B</option><option>C</option></select></label>
+<label>New value<input id="value" maxlength="60" value="Confirmed"></label>
+<button class="primary" id="write">Write locally →</button>
+<h2>Exchange versions</h2>
+<label>Connection<select id="pair"><option>AB</option><option>BC</option><option>AC</option></select></label>
+<div class="row"><button id="link"></button><button id="sync">Sync pair</button></div>
+<button id="all" class="primary">Sync connected nodes</button>
+<p>Writing on a node replaces every version it has seen. Unseen writes can still conflict.</p>
+<div class="row"><button id="undo">Undo</button><button id="clear">Start empty</button></div>
+<hr>
+
+    <div class="row"><button id="reset">Load example</button><button id="export">Export JSON ↓</button></div>
+    <div id="error" role="alert"></div>
+  </section>
+  <section class="panel" id="output" aria-label="Results"></section>
+</main>
+<footer><span>ASTRA LABS　 /　 23 DEC 2026</span><span>Runs locally · Reload to reset</span></footer>
+<script src="common.js"></script>
+<script src="engine.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
