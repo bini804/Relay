@@ -1,5 +1,7 @@
 # Relay
 
+![Engine](https://img.shields.io/badge/JavaScript-Browser-126459) · [Run from a terminal](#run-from-a-terminal) · [Animated walkthrough](#local-walkthrough)
+
 **Distributed systems** · Explore how disconnected replicas can agree on the same pair of conflicting values.
 
 ![Three reconnected replicas holding both Published and Revised with separate vector clocks](./preview.png)
@@ -27,3 +29,34 @@ The register retains concurrent writes even if their strings match. Writing a re
 ## Tests
 
 Run `node --test test.cjs` from the project folder using Node.js 20 or newer.
+
+## Local walkthrough
+
+![Animated walkthrough of Relay showing convergence inspection with synthetic data](./tour.gif)
+
+[Open the second screenshot](./example.png)
+
+### Run from a terminal
+
+Use Git and Python 3.10 or newer. Python serves the static files on your computer. The calculations run in your browser. On Windows you can replace `python` with `py`.
+
+```sh
+git clone https://github.com/bini804/Relay.git
+cd Relay
+python -m http.server 8180 --bind 127.0.0.1
+```
+
+Visit [localhost on port 8180](http://127.0.0.1:8180/). Stop the server with Ctrl+C. With Node.js 20 or newer, run the tests from the same folder.
+
+```sh
+node --test test.cjs
+```
+
+### Architecture
+
+```mermaid
+flowchart LR
+    A["Replica writes"] --> B["Causal merge"]
+    B --> C["Convergence inspection"]
+```
+
